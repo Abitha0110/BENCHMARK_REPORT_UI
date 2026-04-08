@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="PostgreSQL vs MySQL benchmark comparison for real-time vehicle tracking telemetry data. See which database performs better.">
+    <title>Database Benchmark Comparison | PostgreSQL vs MySQL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="benchmark_styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-brand">⚡ DB Benchmark</div>
+        <div class="nav-links">
+            <a href="#hero">Home</a>
+            <a href="#problem">Problem</a>
+            <a href="#setup">Setup</a>
+            <a href="#insert">Insert</a>
+            <a href="#query">Query</a>
+            <a href="#graphs">Graphs</a>
+            <a href="#conclusion">Verdict</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-bg-orbs">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+        <div class="hero-content">
+            <span class="hero-badge">📊 Benchmark Report 2026</span>
+            <h1>Database Benchmark<br><span class="gradient-text">Comparison</span></h1>
+            <p class="hero-sub">We tested <strong>PostgreSQL</strong> vs <strong>MySQL</strong> to find out which
+                database handles real-time vehicle tracking data better — faster inserts, quicker queries, and smarter
+                resource usage.</p>
+            <div class="hero-tags">
+                <span class="tag tag-pg">🐘 PostgreSQL + TimescaleDB</span>
+                <span class="tag tag-my">🐬 MySQL 8.0</span>
+            </div>
+            <a href="#problem" class="cta-btn">See the Results ↓</a>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem" class="section">
+        <div class="container">
+            <span class="section-badge">🤔 The Problem</span>
+            <h2>Why Did We Do This?</h2>
+            <div class="story-card">
+                <div class="story-icon">🚛</div>
+                <div class="story-content">
+                    <h3>Imagine This...</h3>
+                    <p><strong>3,000 vehicles</strong> are driving across the country. Every <strong>5 seconds</strong>,
+                        each vehicle sends its location, speed, and direction to our server. That's <strong>~600 data
+                            points every second.</strong></p>
+
+                </div>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card" data-aos>
+                    <div class="problem-icon">📡</div>
+                    <h4>Massive Data</h4>
+                    <p>Thousands of GPS packets flood in every second. The database must keep up without slowing down.
+                    </p>
+                </div>
+                <div class="problem-card" data-aos>
+                    <div class="problem-icon">⚡</div>
+                    <h4>Speed Matters</h4>
+                    <p>Fleet managers need real-time updates. A slow database means delayed tracking and poor decisions.
+                    </p>
+                </div>
+                <div class="problem-card" data-aos>
+                    <div class="problem-icon">📈</div>
+                    <h4>Data Grows Fast</h4>
+                    <p>Over time, millions of rows pile up. The database must still respond quickly even with huge data.
+                    </p>
+                </div>
+            </div>
+            <div class="question-box">
+                <p>💡 <strong>The Big Question:</strong> Which database can handle this better — PostgreSQL or MySQL?
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Setup Section -->
+    <section id="setup" class="section section-alt">
+        <div class="container">
+            <span class="section-badge">🔧 Test Setup</span>
+            <h2>How Did We Test?</h2>
+            <p class="section-desc">We gave both databases the <strong>exact same machine</strong> and the <strong>exact
+                    same data</strong>. Fair and square!</p>
+            <div class="setup-grid">
+                <div class="setup-card">
+                    <div class="setup-icon">🖥️</div>
+                    <h4>Machine</h4>
+                    <ul>
+                        <li>2 CPU cores</li>
+                        <li>4 GB RAM</li>
+                        <li>Docker containers</li>
+                    </ul>
+                </div>
+                <div class="setup-card">
+                    <div class="setup-icon">🐘</div>
+                    <h4>PostgreSQL</h4>
+                    <ul>
+                        <li>Version 17.9</li>
+                        <li>TimescaleDB (for time-data)</li>
+                        <li>PostGIS (for location-data)</li>
+                    </ul>
+                </div>
+                <div class="setup-card">
+                    <div class="setup-icon">🐬</div>
+                    <h4>MySQL</h4>
+                    <ul>
+                        <li>Version 8.0.35</li>
+                        <li>InnoDB engine</li>
+                        <li>Standard config</li>
+                    </ul>
+                </div>
+                <div class="setup-card">
+                    <div class="setup-icon">📦</div>
+                    <h4>Data Sizes</h4>
+                    <ul>
+                        <li>10,000 rows (small)</li>
+                        <li>100,000 rows (medium)</li>
+                        <li>1,000,000 rows (large)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="info-box">
+                <p>🧪 <strong>What's TimescaleDB?</strong> Think of it as a "superpower add-on" for PostgreSQL that
+                    makes it extra fast when dealing with time-based data (like GPS timestamps).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insert Performance Section -->
+    <section id="insert" class="section">
+        <div class="container">
+            <span class="section-badge">📥 Insert Performance</span>
+            <h2>How Fast Can They Save Data?</h2>
+            <p class="section-desc">When 3,000 vehicles send GPS data every 5 seconds, the database needs to
+                <strong>save ~600 rows/sec</strong>. Let's see who does it better.
+            </p>
+
+            <div class="toggle-bar">
+                <button class="toggle-btn active" data-insert="10k" onclick="showInsert('10k')">10K Rows</button>
+                <button class="toggle-btn" data-insert="100k" onclick="showInsert('100k')">100K Rows</button>
+                <button class="toggle-btn" data-insert="1m" onclick="showInsert('1m')">1M Rows</button>
+            </div>
+
+            <div class="insert-data" id="insert-10k">
+                <div class="versus-grid">
+                    <div class="db-card pg-card">
+                        <div class="db-label">🐘 PostgreSQL</div>
+                        <div class="db-stat">576 <span>rows/sec</span></div>
+                        <div class="db-details">
+                            <div class="detail"><span>CPU</span><strong>1.25%</strong></div>
+                            <div class="detail"><span>Memory</span><strong>17.9%</strong></div>
+                            <div class="detail"><span>Disk IO</span><strong>2,560 µs</strong></div>
+                            <div class="detail"><span>Time</span><strong>17.4 sec</strong></div>
+                        </div>
+                    </div>
+                    <div class="vs-divider"><span>VS</span></div>
+                    <div class="db-card my-card">
+                        <div class="db-label">🐬 MySQL</div>
+                        <div class="db-stat">525 <span>rows/sec</span></div>
+                        <div class="db-details">
+                            <div class="detail"><span>CPU</span><strong>6.54%</strong></div>
+                            <div class="detail"><span>Memory</span><strong>28.4%</strong></div>
+                            <div class="detail"><span>Disk IO</span><strong>31,000 µs</strong></div>
+                            <div class="detail"><span>Time</span><strong>19.0 sec</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="insert-data hidden" id="insert-100k">
+                <div class="versus-grid">
+                    <div class="db-card pg-card">
+                        <div class="db-label">🐘 PostgreSQL</div>
+                        <div class="db-stat">589 <span>rows/sec</span></div>
+                        <div class="db-details">
+                            <div class="detail"><span>CPU</span><strong>2.87%</strong></div>
+                            <div class="detail"><span>Memory</span><strong>20.6%</strong></div>
+                            <div class="detail"><span>Disk IO</span><strong>7,760 µs</strong></div>
+                            <div class="detail"><span>Time</span><strong>152.8 sec</strong></div>
+                        </div>
+                    </div>
+                    <div class="vs-divider"><span>VS</span></div>
+                    <div class="db-card my-card">
+                        <div class="db-label">🐬 MySQL</div>
+                        <div class="db-stat">554 <span>rows/sec</span></div>
+                        <div class="db-details">
+                            <div class="detail"><span>CPU</span><strong>19.4%</strong></div>
+                            <div class="detail"><span>Memory</span><strong>27.8%</strong></div>
+                            <div class="detail"><span>Disk IO</span><strong>105,000 µs</strong></div>
+                            <div class="detail"><span>Time</span><strong>162.5 sec</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="insert-data hidden" id="insert-1m">
+                <div class="versus-grid">
+                    <div class="db-card pg-card">
+                        <div class="db-label">🐘 PostgreSQL</div>
+                        <div class="db-stat">590 <span>rows/sec</span></div>
+                        <div class="db-details">
+                            <div class="detail"><span>CPU</span><strong>3.26%</strong></div>
+                            <div class="detail"><span>Memory</span><strong>9.8%</strong></div>
+                            <div class="detail"><span>Disk IO</span><strong>9,860 µs</strong></div>
+                            <div class="detail"><span>Time</span><strong>1,526 sec</strong></div>
+                        </div>
+                    </div>
+                    <div class="vs-divider"><span>VS</span></div>
+                    <div class="db-card my-card">
+                        <div class="db-label">🐬 MySQL</div>
+                        <div class="db-stat">556 <span>rows/sec</span></div>
+                        <div class="db-details">
+                            <div class="detail"><span>CPU</span><strong>19.0%</strong></div>
+                            <div class="detail"><span>Memory</span><strong>30.5%</strong></div>
+                            <div class="detail"><span>Disk IO</span><strong>142,000 µs</strong></div>
+                            <div class="detail"><span>Time</span><strong>1,620 sec</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insight-cards">
+                <div class="insight"><span class="insight-icon">🏆</span>
+                    <h4>PostgreSQL is ~6-10% Faster</h4>
+                    <p>It saves around 590 rows/sec vs MySQL's 556 rows/sec at 1M scale.</p>
+                </div>
+                <div class="insight"><span class="insight-icon">🧠</span>
+                    <h4>Uses 80% Less CPU</h4>
+                    <p>PostgreSQL uses only ~3% CPU while MySQL needs ~19%. That's a huge difference!</p>
+                </div>
+                <div class="insight"><span class="insight-icon">💾</span>
+                    <h4>14x Less Disk Waiting</h4>
+                    <p>PostgreSQL waits only 9,860µs for disk vs MySQL's 142,000µs. Much less bottleneck!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Query Performance Section -->
+    <section id="query" class="section section-alt">
+        <div class="container">
+            <span class="section-badge">🔍 Query Performance</span>
+            <h2>How Fast Can They Answer Questions?</h2>
+            <p class="section-desc">We asked both databases <strong>8 different types of questions</strong> — like
+                "Where is vehicle X right now?" or "Show me speed data for the last hour".</p>
+
+            <div class="chart-grid">
+                <div class="chart-card">
+                    <h4>📊 Queries Per Second (QPS)</h4>
+                    <p class="chart-desc">More is better — how many questions can the database answer each second?</p>
+                    <canvas id="qpsChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h4>⏱️ Average Latency (ms)</h4>
+                    <p class="chart-desc">Lower is better — how quickly does each answer come back?</p>
+                    <canvas id="latencyChart"></canvas>
+                </div>
+            </div>
+
+            <div class="query-summary-grid">
+                <div class="query-summary pg-accent">
+                    <h4>🐘 PostgreSQL</h4>
+                    <ul>
+                        <li>Handles <strong>2,350 queries/sec</strong> at 10K</li>
+                        <li>Still handles <strong>1,296 queries/sec</strong> at 1M</li>
+                        <li>Response time stays <strong>under 3ms</strong> even at 1M</li>
+                    </ul>
+                </div>
+                <div class="query-summary my-accent">
+                    <h4>🐬 MySQL</h4>
+                    <ul>
+                        <li>Handles <strong>1,859 queries/sec</strong> at 10K</li>
+                        <li>Drops to <strong>1,104 queries/sec</strong> at 1M</li>
+                        <li>Response time jumps to <strong>6.6ms</strong> at 1M</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <p>🎯 <strong>Key Takeaway:</strong> PostgreSQL handles <strong>15–25% more queries</strong> and
+                    responds <strong>2.6x faster</strong> than MySQL when data is large (1M rows).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Graphs Section -->
+    <section id="graphs" class="section">
+        <div class="container">
+            <span class="section-badge">📈 Deep Dive — Resource Usage</span>
+            <h2>What Happens Under the Hood?</h2>
+            <p class="section-desc">Let's look at how much <strong>system resources</strong> each database uses while
+                answering queries.</p>
+
+            <div class="chart-grid">
+                <div class="chart-card">
+                    <h4>🔥 CPU Usage (%)</h4>
+                    <p class="chart-desc">How hard is the processor working? Higher CPU can mean the database is
+                        actively optimizing queries.</p>
+                    <canvas id="cpuChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h4>🧠 Memory Usage (%)</h4>
+                    <p class="chart-desc">How much RAM is being used? Lower memory usage = more room for other tasks.
+                    </p>
+                    <canvas id="memoryChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-grid" style="margin-top:2rem;">
+                <div class="chart-card full-width">
+                    <h4>💾 Disk IO Time (µs)</h4>
+                    <p class="chart-desc">How long does the database wait for the disk? Lower = faster data access.</p>
+                    <canvas id="diskChart"></canvas>
+                </div>
+            </div>
+
+            <div class="explain-grid">
+                <div class="explain-card">
+                    <div class="explain-icon">📊</div>
+                    <h4>QPS</h4>
+                    <p><strong>Queries Per Second</strong> — How many questions the database answers in one second. More
+                        is better. PostgreSQL wins here.</p>
+                </div>
+                <div class="explain-card">
+                    <div class="explain-icon">⏱️</div>
+                    <h4>Latency</h4>
+                    <p><strong>Response Time</strong> — How fast you get the answer after asking. Lower is better.
+                        PostgreSQL is 2.6x faster at 1M rows.</p>
+                </div>
+                <div class="explain-card">
+                    <div class="explain-icon">🔥</div>
+                    <h4>CPU</h4>
+                    <p><strong>Processor Usage</strong> — PostgreSQL uses more CPU because it actively optimizes
+                        queries. This leads to better speed.</p>
+                </div>
+                <div class="explain-card">
+                    <div class="explain-icon">🧠</div>
+                    <h4>Memory</h4>
+                    <p><strong>RAM Usage</strong> — PostgreSQL uses 25-35% less RAM than MySQL. This means more
+                        resources are free for other work.</p>
+                </div>
+                <div class="explain-card">
+                    <div class="explain-icon">💾</div>
+                    <h4>Disk IO</h4>
+                    <p><strong>Disk Wait Time</strong> — At 1M rows, PostgreSQL waits 3x less for disk than MySQL. This
+                        makes it much faster.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion Section -->
+    <section id="conclusion" class="section section-alt">
+        <div class="container">
+            <span class="section-badge">🏆 Final Verdict</span>
+            <h2>So, Which Database Wins?</h2>
+
+            <div class="winner-card">
+                <div class="winner-icon">🐘</div>
+                <h3>PostgreSQL + TimescaleDB</h3>
+                <p class="winner-tag">The Clear Winner for Telemetry Workloads</p>
+            </div>
+
+            <div class="verdict-grid">
+                <div class="verdict-item">
+                    <h4>📥 Insert Speed</h4>
+                    <div class="verdict-bar">
+                        <div class="bar-pg" style="width:95%">PostgreSQL — 590 r/s</div>
+                    </div>
+                    <div class="verdict-bar bar-alt">
+                        <div class="bar-my" style="width:85%">MySQL — 556 r/s</div>
+                    </div>
+                </div>
+                <div class="verdict-item">
+                    <h4>🔍 Query Speed</h4>
+                    <div class="verdict-bar">
+                        <div class="bar-pg" style="width:90%">PostgreSQL — 1,296 QPS</div>
+                    </div>
+                    <div class="verdict-bar bar-alt">
+                        <div class="bar-my" style="width:70%">MySQL — 1,104 QPS</div>
+                    </div>
+                </div>
+                <div class="verdict-item">
+                    <h4>⏱️ Response Time (1M)</h4>
+                    <div class="verdict-bar">
+                        <div class="bar-pg" style="width:40%">PostgreSQL — 2.53 ms</div>
+                    </div>
+                    <div class="verdict-bar bar-alt">
+                        <div class="bar-my" style="width:90%">MySQL — 6.60 ms</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="when-grid">
+                <div class="when-card when-pg">
+                    <h4>✅ Use PostgreSQL When:</h4>
+                    <ul>
+                        <li>You have <strong>thousands of devices</strong> sending data continuously</li>
+                        <li>Your data is <strong>time-based</strong> (like GPS, sensors, IoT)</li>
+                        <li>You need <strong>fast queries</strong> on millions of rows</li>
+                        <li>You want <strong>consistent performance</strong> as data grows</li>
+                        <li>You need <strong>location/map features</strong> (PostGIS)</li>
+                    </ul>
+                </div>
+                <div class="when-card when-my">
+                    <h4>👍 MySQL is Still Good When:</h4>
+                    <ul>
+                        <li>Your dataset is <strong>small to medium</strong></li>
+                        <li>Your workload is <strong>simple CRUD</strong> operations</li>
+                        <li>Your team already <strong>knows MySQL well</strong></li>
+                        <li>You don't need <strong>time-series optimizations</strong></li>
+                        <li>The application is <strong>not data-intensive</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="final-note">
+                <p>📌 <strong>Bottom Line:</strong> For high-volume telemetry and vehicle tracking systems, PostgreSQL
+                    with TimescaleDB delivers <strong>better speed, lower latency, and smarter resource usage</strong>.
+                    It's the right choice for scaling up.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>⚡ Database Benchmark Report April 2026 • Created By Anusha & Abitha</p>
+    </footer>
+
+    <script src="benchmark_script.js"></script>
+</body>
+
+</html>
